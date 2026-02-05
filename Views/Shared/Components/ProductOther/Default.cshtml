@@ -1,0 +1,54 @@
+﻿@model List<Product>
+<div class="col-xs-12 col-sm-4 col-lg-3 col-md-3 margin-top-20">
+    <div class="similar-product">
+        <div class="right-bestsell">
+            <h2>
+                <a href="/san-pham" title="Bạn có thể thích">Có thể bạn quan tâm</a>
+            </h2>
+            <div class="list-bestsell">
+                <div class="three-col-slick slick">
+                    @foreach (var item in Model)
+                    {
+                        <div class="item">
+                            <div class="product-slide-item">
+                                <div class="product-img">
+                                    <a asp-route="ProductDetail"
+                                       asp-route-catId="@item.ProductCategoryId"
+                                       asp-route-id="@item.ProductId"
+                                       asp-route-title="@item.Title?.ToUrlFormat()"
+                                       class="image-resize">
+                                        <img class="lazy" src='@item.Avatar' data-src='@item.Avatar' />
+                                    </a>
+                                </div>
+                                <div class="product-detail clearfix">
+                                    <div class="pro-brand">
+                                        <a asp-route="ProductList"
+                                               asp-route-id="@item.ProductCategoryId"
+                                               asp-route-title="@item.ProductCategory?.Title?.ToUrlFormat()">
+                                                @item.ProductCategory?.Title
+                                            </a>
+                                    </div>
+                                    <h3 class="pro-name">
+                                        <a asp-route="ProductDetail"
+                                           asp-route-catId="@item.ProductCategoryId"
+                                           asp-route-id="@item.ProductId"
+                                           asp-route-title="@item.Title?.ToUrlFormat()">
+                                            @item.Title
+                                        </a>
+                                    </h3>
+                                    <div class="box-pro-prices">
+                                        <p class="pro-price">
+                                            @String.Format("{0:#,##0}", @item.Price) VNĐ
+                                        </p>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

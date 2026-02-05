@@ -1,0 +1,70 @@
+﻿@model List<Product>
+
+@* Code mới *@
+
+<section class="awe-section-2">
+    <div class="section_tab_san_pham">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="new_title">
+                        <h2>
+                            <a asp-route="ProductListAll">
+                                <span class="text-danger">Sản Phẩm Nổi Bật</span> ⚡ <span class="text-danger">SALE OFF</span>
+                            </a>
+                        </h2>
+                    </div>
+
+                    <div class="slick-home-new slick">
+                        @foreach (var item in Model)
+                        {
+                            <div class="product-block-item ">
+                                <div class="product-img">
+                                    <a class="image-resize"
+                                       asp-route="ProductDetail"
+                                       asp-route-catId="@item.ProductCategoryId"
+                                       asp-route-id="@item.ProductId"
+                                       asp-route-title="@item.Title?.ToUrlFormat()">
+                                        <img class="lazy" src='@item.Avatar' />
+                                    </a>
+                                </div>
+                                <div class="product-detail clearfix">
+                                    <div class="box-pro-detail">
+                                        <div class="pro-brand">
+                                            <a asp-route="ProductList"
+                                               asp-route-id="@item.ProductCategoryId"
+                                               asp-route-title="@item.ProductCategory?.Title?.ToUrlFormat()">
+                                                @item.ProductCategory?.Title
+                                            </a>
+                                        </div>
+                                        <h3 class="pro-name">
+                                            <a asp-route="ProductDetail"
+                                               asp-route-catId="@item.ProductCategoryId"
+                                               asp-route-id="@item.ProductId"
+                                               asp-route-title="@item.Title?.ToUrlFormat()">
+                                                @item.Title
+                                            </a>
+                                        </h3>
+                                        <div class="box-pro-prices">
+                                            <p class="pro-price">
+                                                @item.Price?.ToString("N0") đ
+                                            </p>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        }
+                    </div>
+                    <div style="margin-top: 1.5rem;">
+                        <a asp-route="ProductListAll" class="slick-view-more right">
+                            <i class="fa fa-caret-right"></i>
+                            Xem tất cả
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

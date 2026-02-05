@@ -1,0 +1,87 @@
+﻿@model TDFurniture.ViewModels.PagingViewModel
+
+@if (Model.TotalPages <= 1)
+{
+    return;
+}
+
+@{
+    // Hàm helper sinh URL an toàn
+    string GetPageUrl(int page)
+    {
+        if (string.IsNullOrWhiteSpace(Model.UrlPattern) || !Model.UrlPattern.Contains("{0}"))
+        {
+            return "#"; // fallback nếu pattern sai
+        }
+
+        // Thay {0} bằng số trang (dùng string.Format để an toàn hơn Replace)
+        return string.Format(Model.UrlPattern, page);
+    }
+}
+
+<div class="text-xs-right text-center pagging-css">
+    <nav class="text-center">
+        <ul class="pagination clearfix justify-content-center">
+
+            <!-- Nút Previous -->
+            <li class="page-item @(Model.HasPreviousPage ? "" : "disabled")">
+                <a href="@(Model.HasPreviousPage ? GetPageUrl(Model.CurrentPage - 1) : "javascript:void(0)")"
+                   id="content_ucPagging_PageBack"
+                   class="page-link">
+                    <i class="fa fa-arrow-left" aria-hidden="true"></i>
+                </a>
+            </li>
+
+            @{
+                // Luôn hiển thị trang 1 nếu có ellipsis đầu
+                if (Model.ShowFirstEllipsis)
+                {
+                    <li class="page-item">
+                        <a href="@GetPageUrl(1)"
+                           id="content_ucPagging_PageRepeater_PageNumber_0"
+                           class="page-link">1</a>
+                    </li>
+                    <li class="page-item disabled">
+                        <a href="javascript:void(0)" class="page-link">...</a>
+                    </li>
+                }
+
+                // Các trang chính (từ FirstPageToShow đến LastPageToShow)
+                for (int p = Model.FirstPageToShow; p <= Model.LastPageToShow; p++)
+                {
+                    var isActive = p == Model.CurrentPage;
+                    <li class="page-item @(isActive ? "active" : "")">
+                        <a href="@(isActive ? "javascript:void(0)" : GetPageUrl(p))"
+                           id="content_ucPagging_PageRepeater_PageNumber_@(p - Model.FirstPageToShow)"
+                           class="page-link @(isActive ? "active disabled" : "")">
+                            @p
+                        </a>
+                    </li>
+                }
+
+                // Ellipsis cuối + trang cuối nếu cần
+                if (Model.ShowLastEllipsis)
+                {
+                    <li class="page-item disabled">
+                        <a href="javascript:void(0)" class="page-link">...</a>
+                    </li>
+                    <li class="page-item">
+                        <a href="@GetPageUrl(Model.TotalPages)"
+                           id="content_ucPagging_PageRepeater_PageNumber_last"
+                           class="page-link">@Model.TotalPages</a>
+                    </li>
+                }
+            }
+
+            <!-- Nút Next -->
+            <li class="page-item @(Model.HasNextPage ? "" : "disabled")">
+                <a href="@(Model.HasNextPage ? GetPageUrl(Model.CurrentPage + 1) : "javascript:void(0)")"
+                   id="content_ucPagging_PageNext"
+                   class="page-link">
+                    <i class="fa fa-arrow-right" aria-hidden="true"></i>
+                </a>
+            </li>
+
+        </ul>
+    </nav>
+</div>

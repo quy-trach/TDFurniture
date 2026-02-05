@@ -1,0 +1,86 @@
+﻿<header class="header">
+    <div class="top-header">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-10 col-sm-12 slogan">
+                    <marquee behavior="scroll" direction="left" scrollamount="5">
+                        <p>
+                            <span>TD Furniture</span>
+                            <span>⚡ Nội thất TD ⭐️ Nội thất &amp; ngoại thất gỗ xuất khẩu  ⭐️ Công ty chuyên sản xuất xuất khẩu đồ nội thất và ngoại thất gỗ đến các thị trường Mỹ và Châu Âu</span>
+                        </p>
+                    </marquee>
+                </div>
+                <div class="col-md-2 account hidden-xs hidden-sm">
+                    <ul>
+                        <li>
+                            <a asp-route="ClientLogin">
+                                <i class="fa fa-sign-in" aria-hidden="true"></i>
+                                Đăng nhập
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="header-logo-search-cart">
+        <div class="container">
+            <div class="row">
+
+                <div class="col-md-3 logo header-mobile">
+                    <button type="button" class="flexitem flexitem-fill navbar-toggle collapsed visible-sm visible-xs" id="trigger-mobile">
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                    </button>
+                    <a href="/" class="logo-wrapper" title="TD Furniture">
+                        <img src="/assets/icons/logo.png" alt="TD Furniture" class="lazy img-responsive center-block" />
+                    </a>
+                    <div class="flexitem flexitem-fill visible-sm visible-xs">
+
+                        <a href="javascript:void(0);" class="site-header-search" rel="nofollow" title="Tìm kiếm">
+                            <i class="fa fa-search" style="width: 25px; font-size: 25px;"></i>
+                        </a>
+
+                        <a href="/gio-hang" title="Giỏ hàng" rel="nofollow">
+                            <i class="fa fa-shopping-cart" style="width: 25px; font-size: 25px; color: #0573ff"></i>
+                            <span id="ucHeader_span_CartCount" class="count_item_pr">0</span>
+                        </a>
+                    </div>
+                </div>
+
+               <!-- Header Search -->
+                <vc:header-search />
+
+                <div class="col-md-4 header-hotline-cart hidden-sm hidden-xs">
+                    <div class="hotline">
+                        <a href="tel:0979876678" title="Liên hệ TD Furniture: 0979876678">
+                            <span class="title">
+                                <i class="fa fa-volume-control-phone"></i>
+                                Hotline
+                            </span>
+                            <span class="hotline">0979876678</span>
+                        </a>
+                    </div>
+                    <div class="hotline">
+                        <a target="_blank" href="http://maps.vietbando.com/maps/?t=1&st=0&sk=n%E1%BB%99i+th%E1%BA%A5t+b%C3%ACnh+d%C6%B0%C6%A1ng&l=10&kv=11.0409512,106.635360&iwloc=10&cl=510471&sb" title="Tìm địa chỉ Cửa hàng">
+                            <span class="title">
+                                <i class="fa fa-map-marker"></i>
+                                Địa chỉ
+                            </span>
+                            <span class="hotline">XEM BẢN ĐỒ</span>
+                        </a>
+                    </div>
+
+
+                    <!-- Mini cart-->
+                    <vc:mini-cart />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Nav-->
+    <vc:main-nav />
+</header>

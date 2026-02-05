@@ -1,0 +1,19 @@
+﻿@model string
+<section class="awe-section-1">
+    <div class="container">
+        <div>
+            <div class="home-slider">
+                @foreach (var item in Model.ToImageArray())
+                {
+                    <div class="item">
+                        <a href='javascript:void(0)' class="clearfix">
+                            <img src='@item' data-lazy='@item' class="lazy img-responsive center-block" />
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+

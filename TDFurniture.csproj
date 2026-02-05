@@ -1,0 +1,40 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="9.0.11" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="9.0.11">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="9.0.11" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="wwwroot\FileUploads\Article\Content\Thumb\" />
+    <Folder Include="wwwroot\FileUploads\Article\Cover\Avatar\" />
+    <Folder Include="wwwroot\FileUploads\Article\Cover\Thumb\" />
+    <Folder Include="wwwroot\FileUploads\Article\ImageList\Avatar\" />
+    <Folder Include="wwwroot\FileUploads\Article\ImageList\Thumb\" />
+    <Folder Include="wwwroot\FileUploads\Commons\Avatar\" />
+    <Folder Include="wwwroot\FileUploads\Commons\Thumb\" />
+    <Folder Include="wwwroot\FileUploads\ProductCategory\" />
+    <Folder Include="wwwroot\FileUploads\Product\Content\Thumb\" />
+    <Folder Include="wwwroot\FileUploads\Product\Cover\Avatar\" />
+    <Folder Include="wwwroot\FileUploads\Product\Cover\Thumb\" />
+    <Folder Include="wwwroot\FileUploads\Product\ImageList\Avatar\ke-tivi-dep\" />
+    <Folder Include="wwwroot\FileUploads\Product\ImageList\Thumb\ke-tivi-dep\" />
+    <Folder Include="wwwroot\FileUploads\UserProfile\Avatar\" />
+    <Folder Include="wwwroot\FileUploads\UserProfile\Thumb\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="Controllers\ProductController.cs" />
+  </ItemGroup>
+
+</Project>

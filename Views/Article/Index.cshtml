@@ -1,0 +1,210 @@
+﻿@model List<Article>
+
+<section class="bread-crumb margin-bottom-10">
+    <div class="container">
+        <ul class="breadcrumb" itemscope itemtype="https://schema.org/BreadcrumbList">
+            <li>
+                <a href="/" title="Trang chủ">
+                    <span itemprop="name">Trang chủ</span>
+                </a>
+                <span><i class="fa fa-angle-right"></i></span>
+            </li>
+
+            <li>
+                <a href="/" title="Sản phẩm">
+                    <strong itemprop="name">Sản phẩm</strong>
+                </a>
+                <span><i class="fa fa-angle-right"></i></span>
+            </li>
+        </ul>
+    </div>
+</section>
+
+<div class="container margin-top-20">
+    <div class="row">
+        <div class="col-md-9 col-md-push-3 list-blog-page right-content">
+            <div class="new_title top-minus">
+                <h1>
+                    BLOG NỘI THẤT
+                </h1>
+            </div>
+
+            <section class="list-blogs row">
+                @foreach (var item in Model)
+                {
+                    <article class="col-md-12 col-sm-12 col-xs-12 blog-item">
+                        <a class="clearfix"
+                           asp-route="ArticleDetail"
+                           asp-route-catId="@item.ArticleCategoryId"
+                           asp-route-id="@item.ArticleId"
+                           asp-route-title="@item.Title?.ToUrlFormat()">
+                            <div class="article-image">
+                                <img src='@item.Avatar' data-src='@item.Avatar' class="lazy img-responsive center-block" />
+                            </div>
+                            <div class="article-content">
+                                <h3 class="line-clamp">
+                                    @item.Title
+                                </h3>
+                                <p>
+                                    @item.Description
+                                </p>
+                            </div>
+                        </a>
+                    </article>
+                }
+                <div class="col-md-12 col-sm-12 col-xs-12">
+
+                    <!-- ucPagging -->
+                    @*  <div class="text-xs-right text-center pagging-css">
+                        <nav class="text-center">
+                            <ul class="pagination clearfix">
+                                <li class="page-item">
+                                    <a href="javascript:void(0)" id="content_ucPagging_PageBack" class="page-link">
+                                        <i class="fa fa-arrow-left" aria-hidden="true"></i>
+                                    </a>
+                                </li>
+
+                                <li class="page-item">
+                                    <a href="/blog-noi-that/phan-1" id="content_ucPagging_PageRepeater_PageNumber_0" class="page-link active disabled">1</a>
+                                </li>
+
+                                <li class="page-item">
+                                    <a href="/blog-noi-that/phan-2" id="content_ucPagging_PageRepeater_PageNumber_1" class="page-link">2</a>
+                                </li>
+
+                                <li class="page-item">
+                                    <a href="/blog-noi-that/phan-3" id="content_ucPagging_PageRepeater_PageNumber_2" class="page-link">3</a>
+                                </li>
+
+                                <li class="page-item">
+                                    <a href="/blog-noi-that/phan-2" id="content_ucPagging_PageNext" class="page-link">
+                                        <i class="fa fa-arrow-right" aria-hidden="true"></i>
+                                    </a>
+                                </li>
+
+                            </ul>
+                        </nav>
+                    </div> *@
+
+                    <vc:paging total-items="@ViewBag.Paging.TotalItems"
+                               page-size="@ViewBag.Paging.PageSize"
+                               current-page="@ViewBag.Paging.CurrentPage"
+                               max-pages="@ViewBag.Paging.MaxPages"
+                               url-pattern="@ViewBag.Paging.UrlPattern" />
+                    <!-- End ucPagging -->
+
+                </div>
+            </section>
+        </div>
+
+        <aside class="toc-sidebar sidebar left-content col-md-3 col-md-pull-9">
+
+            <aside class="aside-item collection-category">
+                <div class="aside-title">
+                    <h3 class="title-head margin-top-0">Danh mục</h3>
+                </div>
+                <div class="aside-content">
+                    <ul class="nav navbar-pills nav-category">
+                        <li class='nav-item active'>
+                            <a href='javascript:void(0)' class='nav-link'>Menu Main</a>
+                            <span class='Collapsible__Plus'></span>
+                            <ul class='dropdown-menu'>
+                                <li class='nav-item'>
+                                    <a href='/' class='nav-link'>Trang Chủ</a>
+
+                                </li>
+                                <li class='nav-item'>
+                                    <a href='/san-pham/noi-that' class='nav-link'>Nội Thất</a>
+                                    <span class='Collapsible__Plus'></span>
+                                    <ul class='dropdown-menu'>
+                                        <li class='nav-item'>
+                                            <a href='/san-pham/ke-noi-that' class='nav-link'>Kệ Nội Thất <span class='count_item_pr'>(18 sp)</span></a>
+
+                                        </li>
+                                        <li class='nav-item'>
+                                            <a href='/san-pham/ban-noi-that' class='nav-link'>Bàn Nội Thất <span class='count_item_pr'>(16 sp)</span></a>
+
+                                        </li>
+                                        <li class='nav-item'>
+                                            <a href='/san-pham/ghe-noi-that' class='nav-link'>Ghế Nội Thất <span class='count_item_pr'>(16 sp)</span></a>
+
+                                        </li>
+                                        <li class='nav-item'>
+                                            <a href='/san-pham/tu-noi-that' class='nav-link'>Tủ Nội Thất <span class='count_item_pr'>(20 sp)</span></a>
+
+                                        </li>
+                                        <li class='nav-item'>
+                                            <a href='/san-pham/giuong-ngu' class='nav-link'>Giường Ngủ <span class='count_item_pr'>(20 sp)</span></a>
+
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li class='nav-item'>
+                                    <a href='/san-pham/ngoai-that' class='nav-link'>Ngoại Thất</a>
+                                    <span class='Collapsible__Plus'></span>
+                                    <ul class='dropdown-menu'>
+                                        <li class='nav-item'>
+                                            <a href='/san-pham/ban-ngoai-that' class='nav-link'>Bàn Ngoại Thất <span class='count_item_pr'>(20 sp)</span></a>
+
+                                        </li>
+                                        <li class='nav-item'>
+                                            <a href='/san-pham/ghe-ngoai-that' class='nav-link'>Ghế Ngoại Thất <span class='count_item_pr'>(11 sp)</span></a>
+
+                                        </li>
+                                        <li class='nav-item'>
+                                            <a href='/san-pham/ke-hoa' class='nav-link'>Kệ Hoa <span class='count_item_pr'>(5 sp)</span></a>
+
+                                        </li>
+                                        <li class='nav-item'>
+                                            <a href='/san-pham/vi-san' class='nav-link'>Vỉ Sân <span class='count_item_pr'>(16 sp)</span></a>
+
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li class='nav-item'>
+                                    <a href='/dich-vu' class='nav-link'>Dịch Vụ</a>
+                                    <span class='Collapsible__Plus'></span>
+                                    <ul class='dropdown-menu'>
+                                        <li class='nav-item'>
+                                            <a href='/dich-vu/xuat-khau-san-pham-noi-that' class='nav-link'>Xuất khẩu sản phẩm nội thất</a>
+
+                                        </li>
+                                        <li class='nav-item'>
+                                            <a href='/dich-vu/xuat-khau-san-pham-ngoai-that' class='nav-link'>Xuất khẩu sản phẩm ngoại thất</a>
+
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li class='nav-item active'>
+                                    <a href='/blog-noi-that' class='nav-link'>Blog Nội Thất</a>
+
+                                </li>
+                                <li class='nav-item'>
+                                    <a href='/ho-tro' class='nav-link'>Hỗ Trợ</a>
+                                    <span class='Collapsible__Plus'></span>
+                                    <ul class='dropdown-menu'>
+                                        <li class='nav-item'>
+                                            <a href='/ho-tro/td-furniture-gioi-thieu' class='nav-link'>TD Furniture giới thiệu</a>
+
+                                        </li>
+                                        <li class='nav-item'>
+                                            <a href='/ho-tro/dieu-khoan-su-dung' class='nav-link'>Điều Khoản Sử Dụng</a>
+
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li class='nav-item'>
+                                    <a href='/lien-he' class='nav-link'>Liên Hệ</a>
+
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </aside>
+
+        </aside>
+    </div>
+</div>
+
+

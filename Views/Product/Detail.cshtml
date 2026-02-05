@@ -1,0 +1,213 @@
+﻿@model Product
+<section class="bread-crumb margin-bottom-10">
+    <div class="container">
+        <ul class="breadcrumb" itemscope itemtype="https://schema.org/BreadcrumbList">
+            <li>
+                <a href="/" title="Trang chủ">
+                    <span itemprop="name">Trang chủ</span>
+                </a>
+                <span><i class="fa fa-angle-right"></i></span>
+            </li>
+
+            <li>
+                <a href="/" title="Sản phẩm">
+                    <strong itemprop="name">Sản phẩm</strong>
+                </a>
+                <span><i class="fa fa-angle-right"></i></span>
+            </li>
+        </ul>
+    </div>
+</section>
+
+<section class="product margin-top-30" itemscope itemtype="http://schema.org/Product">
+    <div class="container">
+        <div class="row details-product padding-bottom-10">
+
+            <div class="col-md-12 col-lg-12 col-xs-12 col-sm-12 product-bottom">
+                <div class="row">
+                    <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12 details-pro">
+                        <div class="product-top clearfix">
+                            <h1 class="title-head">
+                                @Model.Title
+                            </h1>
+
+                            <div class="sku-product clearfix">
+                                <div class="item-sku">
+                                    Thương hiệu:
+                                    <span class="vendor">TD Furniture</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-lg-6 col-md-6">
+                        <div class="relative product-image-block">
+                            <div class="slider-big-video clearfix margin-bottom-10">
+                                <div class="slider slider-for">
+                                    @foreach (var imageUrl in Model.ImageList.ToImageArray())
+                                    {
+                                        <a href="@imageUrl" title="Click để xem">
+                                            <img src='@imageUrl'
+                                                 data-lazy='@imageUrl'
+                                                 data-image='@imageUrl' class="img-responsive center-block">
+                                        </a>
+
+
+                                    }
+                                </div>
+                            </div>
+                            <div class="slider-has-video clearfix">
+                                <div class="slider slider-nav">
+                                    @foreach (var imageUrl in Model.ImageList.ToImageArray())
+                                    {
+                                        <div class="fixs">
+                                            <img class="lazy" src='@imageUrl' data-src='@imageUrl' data-image='@imageUrl' />
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-lg-6 col-md-6 details-pro">
+                        <div>
+                            <div class="price-box clearfix">
+                                <div class="special-price">
+                                    <span class="price product-price">
+                                        @String.Format("{0:#,##0}", @Model.Price) VNĐ
+                                    </span>
+                                    <span class="pro-price-del">
+                                        <del class="compare-price">
+                                            @String.Format("{0:#,##0}", @Model.OldPrice) VNĐ
+                                        </del>
+                                    </span>
+                                </div>
+
+                            </div>
+
+                            <div class="inventory_quantity">
+                                <span class="stock-brand-title">Tình trạng:</span>
+                                <span class="a-stock a2">
+                                    @(Model.Quantity > 0 ? "Còn hàng" : "Hết hàng")
+                                </span>
+                            </div>
+
+                            <div class="call-and-payment">
+                                <div class="hotline_products">
+                                    <span class="stock-brand-title">Hotline tư vấn:</span>
+                                    <a href="tel:0979876678" title="0979876678">0979876678</a>
+                                </div>
+                            </div>
+
+                            <div class="product-summary product_description margin-bottom-10">
+                                <div class="rte description rte-summary">
+                                    @Model.Description
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-product">
+                            <div class="clearfix form form-inline">
+                                <div class="clearfix form-group ">
+                                    <div class="btn-mua">
+                                        <a href="/lien-he" data-id='1728'
+                                           data-size='1'
+                                           data-quantity='1'
+                                           data-status='1'
+                                           data-avatar='/FileUploads/Product/Avatar/b0e1efd3f5154529a16b9db1fe93fddc.jpg'
+                                           data-title='Tủ đựng giày hiện đại bằng gỗ MDF lõi xanh TG06'
+                                           class='button btn btn-danger btn btn-lg btn-cart btn_buy add_to_cart btn-buy-now'>
+                                            <span class="txt-main">Đặt hàng</span>
+                                            <span class="text-add">Hoặc bấm gọi Hotline để được tư vấn thêm</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Tab Giới thiệu và Đánh giá-->
+            <div class="col-xs-12 col-sm-8 col-lg-9 col-md-9 margin-top-20">
+                <div class="product-tab e-tabs padding-bottom-10 tab-product-mobile">
+                    <ul class="tabs tabs-title clearfix hidden-xs">
+                        <li class="tab-link" data-tab="tab-1">Giới thiệu sản phẩm</li>
+                        <li class="tab-link" data-tab="tab-2">Đánh giá từ khách hàng</li>
+                    </ul>
+
+                    <div id="tab-1" class="tab-content active">
+                        <a class="product-tabs-header hidden-lg hidden-md hidden-sm" href="javascript:void(0);">
+                            <span>Giới thiệu sản phẩm</span>
+                        </a>
+
+                        <div class="rte">
+                            @Html.Raw(Model.Content)
+                        </div>
+                    </div>
+
+
+                    <div id="tab-2" class="tab-content">
+                        <a class="product-tabs-header hidden-lg hidden-md hidden-sm" href="javascript:void(0);">
+                            <span>Đánh giá từ khách hàng</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="5.658" height="9.903" viewBox="0 0 5.658 9.903">
+                                <path d="M5429 1331.94l4.451 4.451-4.451 4.452" stroke="#1c1c1c" stroke-linecap="round" fill="none" transform="translate(-5428.5 -1331.44)"></path>
+                            </svg>
+                        </a>
+                        <div class="rte">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--Tab Có thể bạn quan tâm-->
+            <vc:product-other />
+        </div>
+        <!--Những sản phẩm khác-->
+        <vc:product-related cat-id="@Model.ProductCategoryId" cat-title="@Model.ProductCategory?.Title" />
+    </div>
+</section>
+<div id="top-tabs-info" class="">
+    <div class="productAnchor_horizonalNavs">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="productAnchor_horizonalNav">
+                        <div class="product_info_image hidden-xs">
+                            <img class="pict imagelazyload" src='/FileUploads/Product/Thumb/b0e1efd3f5154529a16b9db1fe93fddc.jpg' data-src='/FileUploads/Product/Avatar/b0e1efd3f5154529a16b9db1fe93fddc.jpg' />
+                        </div>
+                        <div class="product_info_content hidden-xs">
+                            <h2 class="product_info_name">
+                                Tủ đựng giày hiện đại bằng gỗ MDF lõi xanh TG06
+                            </h2>
+                            <div class="product_info_price">
+                                <div class="product_info_price_title">
+                                    Giá bán:
+                                </div>
+
+                                <div class="product_info_price_value">
+                                    <div class="product_info_price_value-final">
+                                        2.600.000đ
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="product_info_buttons">
+
+                            <button class="btn btn_buyNow btn-buy-now-click">
+                                <span class="txt-main">ĐẶT HÀNG</span>
+                                <span class="txt-sub">Hoặc gọi Hotline để được tư vấn</span>
+                            </button>
+
+                            <a class="btn btn_traGop btn-tra-gop-click s-flag" href="tel:0979876678">
+                                <span class="txt-main hidden-xs">CẦN TƯ VẤN HÃY GỌI</span>
+
+                                <span class="txt-sub hidden-xs">0979876678</span>
+
+                                <i class="fa fa-phone visible-xs" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
